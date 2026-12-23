@@ -31,8 +31,8 @@ body:before{top:7%;left:5%}body:after{bottom:8%;right:3%;animation-delay:-5s}
 h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.02em;color:#927449;text-shadow:0 2px 14px #fff;margin:20px 0 10px}
 .subtitle{font:700 10px Nunito,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#9b8157}
 .cover-branding{width:min(660px,90vw);margin:8px auto 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
-.cover-group-photo{display:block;width:100%;max-height:190px;height:auto;object-fit:contain;object-position:center;margin:0 auto;filter:drop-shadow(0 3px 8px #9a815022)}
-.cover-logo{display:block;width:100%;max-height:230px;height:auto;object-fit:contain;object-position:center;margin:-2px auto 0;filter:drop-shadow(0 3px 8px #9a815033)}
+.cover-group-photo{display:block;position:relative;z-index:1;width:100%;max-height:190px;height:auto;object-fit:contain;object-position:center;margin:0 auto -30px;filter:drop-shadow(0 3px 8px #9a815022);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.82) 63%,rgba(0,0,0,.42) 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 48%,rgba(0,0,0,.82) 63%,rgba(0,0,0,.42) 80%,transparent 100%)}
+.cover-logo{display:block;position:relative;z-index:2;width:100%;max-height:230px;height:auto;object-fit:contain;object-position:center;margin:-2px auto 0;filter:drop-shadow(0 3px 8px #9a815033)}
 .cover-copy{font:italic 19px "Cormorant Garamond",serif;color:#927b57;margin:24px auto 30px}
 .open-btn{border:1px solid #fff;background:#fffdf7;color:#947448;border-radius:30px;padding:13px 25px;font:800 11px Nunito;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 18px #9e6d9b22;cursor:pointer;transition:.25s}
 .open-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #9e6d9b33}
