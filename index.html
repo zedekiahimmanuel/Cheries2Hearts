@@ -60,6 +60,8 @@ h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.
 .charm{background:linear-gradient(145deg,#fff,#eee9fb);border:1px solid #dcd2f0;border-radius:14px;padding:9px;text-align:center;box-shadow:0 4px 12px #51407816;overflow:hidden}
 .charm img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:9px}
 .charm b{display:block;font:600 16px "Cormorant Garamond",serif;color:#59477f;margin-top:8px}
+.charm .member-handle{display:block;margin-top:2px;font:600 10px Nunito,sans-serif;color:#9a82c5;text-decoration:none;overflow-wrap:anywhere;transition:color .2s}
+.charm .member-handle:hover{color:#66508f;text-decoration:underline}
 .note{background:#f0ebfb;border-left:3px solid #9b85c9;border-radius:0 12px 12px 0;padding:14px 17px;margin-top:14px;font:italic 16px "Cormorant Garamond",serif;color:#625282}
 .partnership-terms{max-width:570px;margin:16px 0 0;padding-left:22px;font:13px/1.8 Nunito,sans-serif;color:#5c5472}
 .partnership-terms li{padding-left:4px;margin:0 0 9px}
@@ -128,15 +130,15 @@ const chapters=[
 ];
 let current=0;
 function render(i){current=i;const c=chapters[i];page.innerHTML='<div class="page-kicker">'+c.tag+'</div><h2>'+c.title+'</h2><div class="ornament">'+c.orn+'</div><p>'+c.body+'</p>'+(c.extra?'<p>'+c.extra+'</p>':'')+(c.grid?'<div class="charm-grid">'+[
-{ name:'Jiwoo', photo:'https://i.postimg.cc/0jBTzwSL/jiwoo.png' },
-{ name:'Carmen', photo:'https://i.postimg.cc/tT7ZbdCG/carmenn.png' },
-{ name:'Yuha', photo:'https://i.postimg.cc/3J06LWp6/yuhad.png' },
+{ name:'Jiwoo', photo:'https://i.postimg.cc/0jBTzwSL/jiwoo.png', handle:'choijiwoi' },
+{ name:'Carmen', photo:'https://i.postimg.cc/tT7ZbdCG/carmenn.png', handle:'Carrmenitah' },
+{ name:'Yuha', photo:'https://i.postimg.cc/3J06LWp6/yuhad.png', handle:'yoiharam' },
 { name:'Stella', photo:'https://i.postimg.cc/tgN8hfPY/stellaa.png' },
-{ name:'Juun', photo:'https://i.postimg.cc/YqJckQMj/juun.png' },
-{ name:'A-Na', photo:'https://i.postimg.cc/DwKXGb5t/a-na.png' },
-{ name:'Ian', photo:'https://i.postimg.cc/bJzcW88D/Ian.png' },
-{ name:'YE-ON', photo:'https://i.postimg.cc/cHDjznF0/yeon.png' }
-].map(member=>'<div class="charm"><img src="'+member.photo+'" alt="'+member.name+'"><b>'+member.name+'</b></div>').join('')+'</div>':'')+'<div class="note">'+c.note+'</div>'+(c.terms||'')+'<div class="footer"><small>CHERIES2HEARTS · PAGE '+(i+1)+' / 4</small><div class="pager"><button id="prev" '+(i===0?'disabled':'')+' aria-label="Previous chapter">←</button><button id="next" '+(i===3?'disabled':'')+' aria-label="Next chapter">→</button></div></div>';document.querySelectorAll('.nav button').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('prev').onclick=()=>render(Math.max(0,current-1));document.getElementById('next').onclick=()=>render(Math.min(3,current+1));}
+{ name:'Juun', photo:'https://i.postimg.cc/YqJckQMj/juun.png', handle:'yimjuun' },
+{ name:'A-Na', photo:'https://i.postimg.cc/DwKXGb5t/a-na.png', handle:'einarohh' },
+{ name:'Ian', photo:'https://i.postimg.cc/bJzcW88D/Ian.png', handle:'Jungleeanu' },
+{ name:'YE-ON', photo:'https://i.postimg.cc/cHDjznF0/yeon.png', handle:'ye_oqn' }
+].map(member=>'<div class="charm"><img src="'+member.photo+'" alt="'+member.name+'"><b>'+member.name+'</b>'+(member.handle?'<a class="member-handle" href="https://x.com/'+member.handle+'" target="_blank" rel="noopener noreferrer">@'+member.handle+'</a>':'')+'</div>').join('')+'</div>':'')+'<div class="note">'+c.note+'</div>'+(c.terms||'')+'<div class="footer"><small>CHERIES2HEARTS · PAGE '+(i+1)+' / 4</small><div class="pager"><button id="prev" '+(i===0?'disabled':'')+' aria-label="Previous chapter">←</button><button id="next" '+(i===3?'disabled':'')+' aria-label="Next chapter">→</button></div></div>';document.querySelectorAll('.nav button').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('prev').onclick=()=>render(Math.max(0,current-1));document.getElementById('next').onclick=()=>render(Math.min(3,current+1));}
 function openBook(){book.classList.add('open');setTimeout(()=>render(0),350)}
 openBtn.addEventListener('click',e=>{e.stopPropagation();openBook()});cover.addEventListener('click',openBook);cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}});
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>render(Number(b.dataset.page))));
