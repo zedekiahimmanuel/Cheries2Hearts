@@ -44,7 +44,7 @@ h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.
 .inside{min-height:590px;background:linear-gradient(90deg,#e9e2f7 0,#fffaff 3%,#fffaff 97%,#e9e2f7 100%);border:1px solid #fff;display:grid;grid-template-columns:190px 1fr;position:relative}
 .inside:before{content:"";position:absolute;left:190px;top:0;bottom:0;width:16px;background:linear-gradient(90deg,#d9cdefaa,#fff9 45%,#d4e0f4aa);z-index:1}
 .spine{background:linear-gradient(145deg,#e9e0f8,#d9d1ef 72%,#dce7f7);padding:24px 15px;display:flex;flex-direction:column;align-items:center;gap:14px;border-right:1px solid #fff}
-.spine-mark{font:600 23px "Cormorant Garamond",serif;color:#655584;text-align:center;line-height:1.05;margin:12px 0 24px}
+.spine-logo{display:block;width:100%;max-width:140px;height:auto;object-fit:contain;margin:12px 0 24px}
 .nav{width:100%;display:flex;flex-direction:column;gap:9px}
 .nav button{border:1px solid #ddd3ef;background:#fbf8ff;color:#6d5a91;border-radius:12px;padding:11px 8px;font:800 10px Nunito;letter-spacing:.06em;cursor:pointer;transition:.2s}
 .nav button:hover,.nav button.active{background:#fff;color:#5b4787;transform:translateX(3px);box-shadow:0 4px 12px #51407822}
@@ -79,7 +79,7 @@ h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.
 .pager button{border:1px solid #dcd2ef;background:#fff;color:#59477f;border-radius:20px;padding:9px 15px;font:800 10px Nunito;cursor:pointer}
 .pager button:disabled{opacity:.35;cursor:default}
 .hidden{display:none!important}
-@media(max-width:620px){body{padding:18px 10px}.book,.cover,.inside{min-height:690px}.inside{grid-template-columns:112px 1fr}.inside:before{left:112px;width:9px}.spine{padding:18px 8px}.spine-mark{font-size:19px}.nav button{font-size:9px;padding:10px 3px}.page{padding:30px 22px;min-height:690px}.page:after{inset:11px}.page p{font-size:13px}.charm-grid{grid-template-columns:repeat(2,1fr)}.bookmark{font-size:8px}}
+@media(max-width:620px){body{padding:18px 10px}.book,.cover,.inside{min-height:690px}.inside{grid-template-columns:112px 1fr}.inside:before{left:112px;width:9px}.spine{padding:18px 8px}.spine-logo{max-width:100%;margin:8px 0 20px}.nav button{font-size:9px;padding:10px 3px}.page{padding:30px 22px;min-height:690px}.page:after{inset:11px}.page p{font-size:13px}.charm-grid{grid-template-columns:repeat(2,1fr)}.bookmark{font-size:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -113,7 +113,7 @@ h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.
 </section>
 <section class="inside" id="inside">
 <aside class="spine">
-<div class="spine-mark">Cheries<br>♡<br>Hearts</div>
+<img class="spine-logo" src="https://i.postimg.cc/sD48F5B9/logo-cheries-new-1.png" alt="Cheries2Hearts" />
 <nav class="nav" aria-label="Spellbook chapters">
 <button class="active" data-page="0">♡ Welcome</button>
 <button data-page="1">☾ Partnerships</button>
