@@ -133,9 +133,9 @@ function render(i){current=i;const c=chapters[i];page.innerHTML='<div class="pag
 { name:'Yuha', photo:'https://i.postimg.cc/3J06LWp6/yuhad.png' },
 { name:'Stella', photo:'https://i.postimg.cc/tgN8hfPY/stellaa.png' },
 { name:'Juun', photo:'https://i.postimg.cc/YqJckQMj/juun.png' },
-{ name:'A-na', photo:'https://i.postimg.cc/DwKXGb5t/a-na.png' },
+{ name:'A-Na', photo:'https://i.postimg.cc/DwKXGb5t/a-na.png' },
 { name:'Ian', photo:'https://i.postimg.cc/bJzcW88D/Ian.png' },
-{ name:'Ye-on', photo:'https://i.postimg.cc/cHDjznF0/yeon.png' }
+{ name:'YE-ON', photo:'https://i.postimg.cc/cHDjznF0/yeon.png' }
 ].map(member=>'<div class="charm"><img src="'+member.photo+'" alt="'+member.name+'"><b>'+member.name+'</b></div>').join('')+'</div>':'')+'<div class="note">'+c.note+'</div>'+(c.terms||'')+'<div class="footer"><small>CHERIES2HEARTS · PAGE '+(i+1)+' / 4</small><div class="pager"><button id="prev" '+(i===0?'disabled':'')+' aria-label="Previous chapter">←</button><button id="next" '+(i===3?'disabled':'')+' aria-label="Next chapter">→</button></div></div>';document.querySelectorAll('.nav button').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('prev').onclick=()=>render(Math.max(0,current-1));document.getElementById('next').onclick=()=>render(Math.min(3,current+1));}
 function openBook(){book.classList.add('open');setTimeout(()=>render(0),350)}
 openBtn.addEventListener('click',e=>{e.stopPropagation();openBook()});cover.addEventListener('click',openBook);cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}});
