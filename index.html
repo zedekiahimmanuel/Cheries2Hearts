@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f9e8f6">
+<title>Cheries2Hearts · The Enchanted Spellbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#f5cce5;--rose:#c77cae;--lav:#d9c9f4;--blue:#cce5f5;--ink:#76566f;--gold:#c6a46b;--paper:#fffaf5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Nunito,sans-serif;color:var(--ink)}
+body{min-height:100vh;overflow-x:hidden;background:radial-gradient(ellipse at 18% 18%,#fff9ff 0,transparent 35%),radial-gradient(ellipse at 80% 75%,#e9e1ff 0,transparent 38%),linear-gradient(135deg,#fbe8f4,#e9e5fb 52%,#e4f2fb);display:grid;place-items:center;padding:28px 16px;position:relative}
+body:before,body:after{content:"✦  ·  ˚  ♡  ˚  ·  ✧  ·  ˚";position:fixed;color:#fff;font-size:clamp(18px,3vw,32px);letter-spacing:18px;opacity:.8;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+body:before{top:7%;left:5%}body:after{bottom:8%;right:3%;animation-delay:-5s}
+@keyframes drift{to{transform:translateY(-16px) rotate(7deg)}}
+.sparkle{position:fixed;color:white;text-shadow:0 0 10px #fff,0 0 18px #d6a8df;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
+.scene{width:min(920px,100%);perspective:1800px;position:relative;z-index:1}
+.book{position:relative;width:100%;min-height:590px;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.book.open{transform:rotateY(0)}
+.cover,.inside{border-radius:18px 24px 24px 18px;box-shadow:0 28px 70px #8d659333,0 5px 16px #8d659322;overflow:hidden}
+.cover{position:absolute;inset:0;min-height:590px;background:linear-gradient(140deg,#f8d9ee,#d9cdf4 55%,#cce6f4);border:1px solid #fff9;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transform-origin:left center;transition:transform 1.05s cubic-bezier(.2,.75,.2,1),visibility 1s;z-index:3}
+.cover:before{content:"";position:absolute;inset:14px;border:1px solid #fff9;border-radius:12px;box-shadow:inset 0 0 0 5px #ffffff22,inset 0 0 0 6px #fff8}
+.cover:after{content:"";position:absolute;inset:25px;border:1px solid #c7a7c8aa;border-radius:9px}
+.book.open .cover{transform:rotateY(-158deg);visibility:hidden}
+.cover-inner{position:relative;z-index:1;padding:50px 24px;max-width:600px}
+.moon{font-size:54px;color:#fff8d8;text-shadow:0 2px 16px #fff}
+.wings{font-size:42px;letter-spacing:10px;color:#fff;text-shadow:0 2px 12px #bd8bb8}
+h1{font:600 clamp(42px,8vw,76px)/.95 "Cormorant Garamond",serif;letter-spacing:.02em;color:#fff;text-shadow:0 3px 18px #a77ba6aa;margin:20px 0 10px}
+.subtitle{font:700 10px Nunito,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#986e91}
+.cover-copy{font:italic 19px "Cormorant Garamond",serif;color:#916d91;margin:24px auto 30px}
+.open-btn{border:1px solid #fff;background:#fff9f4;color:#a16f9b;border-radius:30px;padding:13px 25px;font:800 11px Nunito;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 6px 18px #9e6d9b22;cursor:pointer;transition:.25s}
+.open-btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px #9e6d9b33}
+.cover-foot{font:11px Nunito;letter-spacing:.14em;color:#9b7a9b;margin-top:25px}
+.inside{min-height:590px;background:linear-gradient(90deg,#e8d5e6 0,#fffaf5 3%,#fffaf5 97%,#e8d5e6 100%);border:1px solid #fff;display:grid;grid-template-columns:190px 1fr;position:relative}
+.inside:before{content:"";position:absolute;left:190px;top:0;bottom:0;width:16px;background:linear-gradient(90deg,#d9c4d4aa,#fff4 45%,#d6bfd2aa);z-index:1}
+.spine{background:linear-gradient(90deg,#d9b9d4,#f2d9eb);padding:24px 15px;display:flex;flex-direction:column;align-items:center;gap:14px;border-right:1px solid #fff}
+.spine-mark{font:600 23px "Cormorant Garamond",serif;color:#fff;text-align:center;line-height:1.05;margin:12px 0 24px}
+.nav{width:100%;display:flex;flex-direction:column;gap:9px}
+.nav button{border:1px solid #fff9;background:#fff7;color:#956d91;border-radius:12px;padding:11px 8px;font:800 10px Nunito;letter-spacing:.06em;cursor:pointer;transition:.2s}
+.nav button:hover,.nav button.active{background:#fff;color:#b26f9c;transform:translateX(3px);box-shadow:0 4px 12px #9d6d9b18}
+.bookmark{margin-top:auto;background:#fff;border-radius:0 0 9px 9px;padding:15px 8px 10px;color:#ba7da7;font:800 9px Nunito;letter-spacing:.15em;writing-mode:vertical-rl}
+.page{padding:clamp(26px,5vw,54px);position:relative;min-height:590px;display:flex;flex-direction:column;justify-content:center;animation:pageIn .55s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateX(22px) rotateY(-4deg)}to{opacity:1;transform:none}}
+.page:after{content:"";position:absolute;inset:18px;border:1px solid #ead7e4;border-radius:9px;pointer-events:none}
+.page-kicker{font:800 9px Nunito;letter-spacing:.28em;text-transform:uppercase;color:#bd8caf;margin-bottom:12px}
+.page h2{font:600 clamp(32px,5vw,49px)/1 "Cormorant Garamond",serif;color:#a56f9c;margin:0 0 16px}
+.page p{font:15px/1.85 Nunito;color:#806d7c;max-width:570px;margin:0 0 14px}
+.ornament{font-size:25px;letter-spacing:12px;color:#d7a9cb;margin:4px 0 20px}
+.charm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px}
+.charm{background:linear-gradient(145deg,#fff,#f8e8f4);border:1px solid #f0dce9;border-radius:14px;padding:14px 5px;text-align:center;box-shadow:0 4px 12px #a9799a10}
+.charm b{display:block;font:600 15px "Cormorant Garamond",serif;color:#a876a0;margin-top:5px}
+.charm span{font-size:23px}
+.note{background:#fff7f1;border-left:3px solid #d8b4d1;border-radius:0 12px 12px 0;padding:14px 17px;margin-top:14px;font:italic 16px "Cormorant Garamond",serif;color:#9c7792}
+.footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:22px;position:relative;z-index:2}
+.footer small{font:10px Nunito;letter-spacing:.12em;color:#b49bad}
+.pager{display:flex;gap:8px}
+.pager button{border:1px solid #e6d1e1;background:#fff9;color:#a5759b;border-radius:20px;padding:9px 15px;font:800 10px Nunito;cursor:pointer}
+.pager button:disabled{opacity:.35;cursor:default}
+.hidden{display:none!important}
+@media(max-width:620px){body{padding:18px 10px}.book,.cover,.inside{min-height:690px}.inside{grid-template-columns:112px 1fr}.inside:before{left:112px;width:9px}.spine{padding:18px 8px}.spine-mark{font-size:19px}.nav button{font-size:9px;padding:10px 3px}.page{padding:30px 22px;min-height:690px}.page:after{inset:11px}.page p{font-size:13px}.charm-grid{grid-template-columns:repeat(2,1fr)}.bookmark{font-size:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sparkle" style="top:18%;left:17%">✧</div><div class="sparkle" style="top:72%;left:9%;animation-delay:1s">✦</div><div class="sparkle" style="top:24%;right:13%;animation-delay:1.8s">♡</div><div class="sparkle" style="bottom:18%;right:17%;animation-delay:.6s">✧</div>
+<main class="scene">
+<div class="book" id="book">
+<section class="cover" id="cover" role="button" tabindex="0" aria-label="Open the spellbook">
+<div class="cover-inner">
+<div class="moon">☾</div><div class="wings">୨୧ ♡ ୨୧</div>
+<div class="subtitle">A little book of wishes & wonder</div>
+<h1>Cheries2Hearts</h1>
+<div class="cover-copy">Where little hearts bloom into a little magic.</div>
+<button class="open-btn" id="openBtn">✧ Open the Spellbook ✧</button>
+<div class="cover-foot">EST. WITH LOVE · MADE OF STARDUST</div>
+</div>
+</section>
+<section class="inside" id="inside">
+<aside class="spine">
+<div class="spine-mark">Cheries<br>♡<br>Hearts</div>
+<nav class="nav" aria-label="Spellbook chapters">
+<button class="active" data-page="0">♡ Welcome</button>
+<button data-page="1">✧ The Charms</button>
+<button data-page="2">☾ The Rules</button>
+<button data-page="3">✉ Postbox</button>
+</nav>
+<div class="bookmark">A LITTLE MAGIC INSIDE</div>
+</aside>
+<article class="page" id="page" aria-live="polite"></article>
+</section>
+</div>
+</main>
+<script>
+const book=document.getElementById('book'),cover=document.getElementById('cover'),openBtn=document.getElementById('openBtn'),page=document.getElementById('page');
+const chapters=[
+{tag:'Chapter I · A warm little hello',title:'Welcome to Our Magic',orn:'♡ ✧ ☾ ✧ ♡',body:'Once upon a little daydream, a place was made for hearts to meet, stories to grow, and tiny bits of magic to be shared.',extra:'Welcome to Cheries2Hearts, our own enchanted corner. Come in, get comfy, and let your little story begin.',note:'“Every heart carries a little magic of its own.”'},
+{tag:'Chapter II · Eight little wonders',title:'The Eight Charms',orn:'୨୧ ✦ ୨୧',body:'Eight charms, each with a sparkle of their own. This page is a little keepsake for the lovely souls who make our story shine.',grid:true,note:'Member names and individual charms can be added here whenever you are ready.'},
+{tag:'Chapter III · A gentle guide',title:'Spellbound Rules',orn:'☾ ✧ ♡ ✧ ☽',body:'Every magical garden grows best with a little care. Please be kind, respect one another, and keep this corner warm and welcoming.',extra:'More detailed base rules can be placed here. We can arrange them as little spell cards or handwritten notes.',note:'Kindness is the sweetest kind of magic.'},
+{tag:'Chapter IV · Letters carried by wings',title:'The Magical Postbox',orn:'✉ ♡ ✧ ♡ ✉',body:'Have a little note to send? The postbox is where partnership letters, questions, and lovely messages can find their way to us.',extra:'Media partnership details and admin contact links will live here, ready to be filled in.',note:'Fold your wishes, tie them with a ribbon, and send them our way.'}
+];
+let current=0;
+function render(i){current=i;const c=chapters[i];page.innerHTML='<div class="page-kicker">'+c.tag+'</div><h2>'+c.title+'</h2><div class="ornament">'+c.orn+'</div><p>'+c.body+'</p>'+(c.extra?'<p>'+c.extra+'</p>':'')+(c.grid?'<div class="charm-grid">'+['♡','☾','✧','୨୧','✦','♧','☆','♕'].map((s,n)=>'<div class="charm"><span>'+s+'</span><b>Charm '+(n+1)+'</b></div>').join('')+'</div>':'')+'<div class="note">'+c.note+'</div><div class="footer"><small>CHERIES2HEARTS · PAGE '+(i+1)+' / 4</small><div class="pager"><button id="prev" '+(i===0?'disabled':'')+'>← Back</button><button id="next" '+(i===3?'disabled':'')+'>Next →</button></div></div>';document.querySelectorAll('.nav button').forEach((b,n)=>b.classList.toggle('active',n===i));document.getElementById('prev').onclick=()=>render(Math.max(0,current-1));document.getElementById('next').onclick=()=>render(Math.min(3,current+1));}
+function openBook(){book.classList.add('open');setTimeout(()=>render(0),350)}
+openBtn.addEventListener('click',e=>{e.stopPropagation();openBook()});cover.addEventListener('click',openBook);cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openBook()}});
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>render(Number(b.dataset.page))));
+render(0);
+</script>
+</body></html>
